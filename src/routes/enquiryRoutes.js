@@ -1,0 +1,1 @@
+import {Router} from 'express';import * as c from '../controllers/enquiryController.js';import {protect,adminOnly} from '../middleware/auth.js';const r=Router();r.post('/',c.createEnquiry);r.get('/',protect,adminOnly,c.listEnquiries);r.patch('/:id',protect,adminOnly,c.updateEnquiry);export default r;

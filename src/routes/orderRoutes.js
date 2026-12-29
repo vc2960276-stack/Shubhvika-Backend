@@ -1,0 +1,1 @@
+import {Router} from 'express';import * as c from '../controllers/orderController.js';import {protect,adminOnly} from '../middleware/auth.js';const r=Router();r.post('/',protect,c.createOrder);r.get('/my',protect,c.myOrders);r.get('/',protect,adminOnly,c.allOrders);r.patch('/:id/status',protect,adminOnly,c.updateOrder);export default r;

@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import * as c from '../controllers/categoryController.js';
+import { protect, adminOnly } from '../middleware/auth.js';
+const r = Router();
+r.get('/', c.listSubcategories);
+r.get('/category/:categoryId', c.listSubcategories);
+r.post('/', protect, adminOnly, c.createSubcategory);
+r.put('/:id', protect, adminOnly, c.updateSubcategory);
+r.delete('/:id', protect, adminOnly, c.deleteSubcategory);
+export default r;
